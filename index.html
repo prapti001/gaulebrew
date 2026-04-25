@@ -3,206 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaule Brew | Inspired by Himalayan Java</title>
+    <title>Gaule Brew | Mitho Inspired Studio</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
-            --java-black: #1a1a1a;
-            --java-brown: #2c1810;
-            --java-gold: #c5a367;
-            --java-cream: #f4f1ea;
+            --primary: #2c1810; /* Deep Coffee */
+            --accent: #2d5a27;  /* Forest Green */
+            --bg: #fcfaf7;      /* Bone White */
+            --text: #1a1a1a;
             --white: #ffffff;
-            --text-gray: #4a4a4a;
-            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-        html { scroll-behavior: smooth; }
-        body { background: var(--white); color: var(--java-black); line-height: 1.7; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            overflow-x: hidden;
+        }
 
-        /* MINIMALIST NAV */
+        /* SMOOTH NAV */
         nav {
-            position: fixed;
-            top: 0; width: 100%; height: 90px;
-            background: var(--white);
+            position: fixed; top: 0; width: 100%; height: 100px;
             display: flex; justify-content: space-between; align-items: center;
-            padding: 0 8%; z-index: 1000;
-            border-bottom: 1px solid #eee;
+            padding: 0 6%; z-index: 1000;
+            background: rgba(252, 250, 247, 0.8);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
         }
 
-        .logo { font-size: 1.2rem; font-weight: 900; color: var(--java-brown); letter-spacing: 3px; text-transform: uppercase; }
-        .nav-links { display: flex; list-style: none; gap: 3rem; }
-        .nav-links a { text-decoration: none; color: var(--java-black); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
-        .nav-links a:hover { color: var(--java-gold); }
+        .logo { font-size: 1rem; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
 
-        .hamburger { display: none; cursor: pointer; }
-        .hamburger div { width: 25px; height: 2px; background: var(--java-black); margin: 5px; }
-
-        /* FULL SCREEN HERO */
+        /* HERO SECTION - EXTRA SMOOTH */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
-                        url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=2000&auto=format&fit=crop') center/cover;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; color: var(--white);
+            text-align: center; padding: 0 10%;
         }
 
-        .hero h1 { font-size: 4.5rem; font-weight: 300; margin-bottom: 1rem; letter-spacing: -2px; }
-        .hero p { font-size: 1rem; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 2.5rem; opacity: 0.9; }
+        .hero span { text-transform: uppercase; letter-spacing: 8px; font-size: 0.8rem; margin-bottom: 20px; color: var(--accent); }
+        .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; line-height: 1; letter-spacing: -3px; margin-bottom: 40px; }
 
-        .btn { padding: 18px 45px; border: 1px solid var(--white); background: transparent; color: var(--white); cursor: pointer; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); text-decoration: none; }
-        .btn:hover { background: var(--white); color: var(--java-black); }
+        .btn {
+            padding: 20px 50px; border: 1px solid var(--text); text-decoration: none;
+            color: var(--text); text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; font-weight: 700;
+            transition: var(--transition); position: relative; overflow: hidden;
+        }
 
-        /* CLEAN SECTIONS */
-        section { padding: 120px 12%; }
-        .section-header { text-align: center; margin-bottom: 80px; }
-        .section-header h2 { font-size: 2.5rem; font-weight: 300; color: var(--java-brown); margin-bottom: 15px; }
-        .section-header .line { width: 40px; height: 2px; background: var(--java-gold); margin: 0 auto; }
+        .btn:hover { background: var(--text); color: var(--white); }
 
-        /* THE JOURNEY (GRID) */
-        .journey-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; background: var(--java-cream); margin-bottom: 100px; }
-        .journey-text { padding: 80px; }
-        .journey-text h3 { font-size: 1.8rem; margin-bottom: 20px; font-weight: 400; }
-        .journey-img { width: 100%; height: 500px; object-fit: cover; }
+        /* CONTENT SECTIONS */
+        section { padding: 140px 10%; }
+        .section-tag { color: var(--accent); text-transform: uppercase; font-weight: 700; font-size: 0.7rem; letter-spacing: 3px; display: block; margin-bottom: 20px; }
+        .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; margin-bottom: 60px; max-width: 800px; line-height: 1.1; }
+
+        /* IMAGE GRID (Studio Style) */
+        .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+        .grid-item { position: relative; overflow: hidden; border-radius: 4px; }
+        .grid-item img { width: 100%; height: 600px; object-fit: cover; transition: transform 1.2s ease; }
+        .grid-item:hover img { transform: scale(1.05); }
 
         /* YOUTUBE FEED */
-        #video-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-        .video-card { background: var(--white); transition: var(--transition); }
-        .video-card:hover { transform: translateY(-10px); }
-        .video-card iframe { width: 100%; aspect-ratio: 16/9; border: none; }
-        .video-title { padding: 20px 0; font-size: 0.9rem; font-weight: 700; color: var(--java-brown); }
-
-        /* CONTACT FORM */
-        .contact-section { background: var(--java-brown); color: var(--white); text-align: center; }
-        .contact-form { max-width: 600px; margin: 0 auto; text-align: left; }
-        .input-group { margin-bottom: 25px; }
-        input, textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding: 15px 0; color: var(--white); outline: none; font-size: 1rem; }
-        input:focus { border-bottom: 1px solid var(--java-gold); }
+        #video-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .vid-box { background: var(--white); padding: 15px; }
+        .vid-box iframe { width: 100%; aspect-ratio: 16/9; border: none; }
 
         /* FOOTER */
-        footer { padding: 80px 0; text-align: center; border-top: 1px solid #eee; }
-        .footer-logo { font-size: 1rem; font-weight: 900; letter-spacing: 5px; margin-bottom: 20px; }
-        .social-icons { margin-bottom: 30px; }
-        .social-icons span { margin: 0 15px; font-size: 0.8rem; font-weight: bold; letter-spacing: 2px; cursor: pointer; }
-
+        footer { padding: 100px 10%; background: var(--primary); color: var(--white); }
+        .footer-wrap { display: flex; justify-content: space-between; align-items: flex-end; }
+        
         /* RESPONSIVE */
-        @media (max-width: 1024px) {
-            .journey-row { grid-template-columns: 1fr; }
-            #video-feed { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 3rem; }
-            nav { padding: 0 5%; }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
-            .hamburger { display: block; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">GAULE BREW</div>
-        <ul class="nav-links" id="navMenu">
-            <li><a href="#about">The Heritage</a></li>
-            <li><a href="#journey">Seed to Cup</a></li>
-            <li><a href="#vlogs">Journal</a></li>
-            <li><a href="#contact">Visit Us</a></li>
+        <div class="logo">GAULE / STUDIO</div>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="hamburger" onclick="toggleMenu()">
-            <div></div><div></div><div></div>
-        </div>
     </nav>
 
     <header class="hero">
-        <p>Est. 2026 • Himalayan Origin</p>
-        <h1>Crafting the Perfect Cup</h1>
-        <a href="#journey" class="btn">Discover the Craft</a>
+        <span data-aos="fade-up">Organic & Himalayan</span>
+        <h1 data-aos="fade-up" data-aos-delay="200">Refining the Coffee Experience.</h1>
+        <a href="#work" class="btn" data-aos="fade-up" data-aos-delay="400">View Journal</a>
     </header>
 
-    <section id="about">
-        <div class="section-header">
-            <h2>Our Heritage</h2>
-            <div class="line"></div>
+    <section id="work">
+        <span class="section-tag" data-aos="fade-right">01 / The Origin</span>
+        <h2 class="section-title" data-aos="fade-up">A visual journey from high-altitude farms to the modern brew bar.</h2>
+        <div class="grid">
+            <div class="grid-item" data-aos="zoom-out-up"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1000&auto=format&fit=crop"></div>
+            <div class="grid-item" data-aos="zoom-out-up" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop"></div>
         </div>
-        <div class="journey-row">
-            <div class="journey-text">
-                <h3>The First Specialty Coffee</h3>
-                <p>Inspired by the pioneers of Nepalese coffee culture, Gaule Brew brings a modern editorial approach to traditional farming. Every bean tells a story of the high-altitude hills and the hands that nurtured them.</p>
-                <br>
-                <p><strong>Subscribers:</strong> 52K | <strong>Videos:</strong> 180+ | <strong>Origin:</strong> Ilam, Nepal</p>
+    </section>
+
+    <section style="background: #fff;">
+        <span class="section-tag">02 / Journal</span>
+        <h2 class="section-title">Latest Updates</h2>
+        <div id="video-feed" data-aos="fade-up">Loading...</div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-wrap">
+            <div>
+                <h2 style="font-size: 4rem; font-weight: 300; margin-bottom: 20px;">Let's brew.</h2>
+                <p style="opacity: 0.6; letter-spacing: 2px;">NAMASTE@GAULEBREW.COM</p>
             </div>
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800" class="journey-img" alt="Himalayan Farm">
-        </div>
-    </section>
-
-    <section id="journey" style="padding-top: 0;">
-        <div class="section-header">
-            <h2>The Seed to Cup Journey</h2>
-            <div class="line"></div>
-        </div>
-        <div class="journey-row" style="direction: rtl;">
-            <div class="journey-text" style="direction: ltr;">
-                <h3>Hand-Picked Selection</h3>
-                <p>Following the Third Wave Coffee movement, we focus on artisanal processes. From shaded nurseries to small-batch roasting, we document the entire transformation on our channel.</p>
+            <div style="text-align: right;">
+                <p>© 2026</p>
             </div>
-            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=800" class="journey-img" alt="Roasting Process">
         </div>
-    </section>
-
-    <section id="vlogs" style="background: #fafafa;">
-        <div class="section-header">
-            <h2>Latest Vlogs</h2>
-            <div class="line"></div>
-        </div>
-        <div id="video-feed">Loading...</div>
-    </section>
-
-    <section id="contact" class="contact-section">
-        <h2 style="font-size: 2.5rem; font-weight: 300; margin-bottom: 50px;">Connect With Us</h2>
-        <div class="contact-form">
-            <div class="input-group"><input type="text" placeholder="NAME"></div>
-            <div class="input-group"><input type="email" placeholder="EMAIL"></div>
-            <div class="input-group"><textarea rows="4" placeholder="HOW CAN WE BREW TOGETHER?"></textarea></div>
-            <button class="btn" style="width: 100%; border-color: var(--java-gold); color: var(--java-gold);">Submit</button>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-logo">GAULE BREW</div>
-        <div class="social-icons">
-            <span>YOUTUBE</span> <span>INSTAGRAM</span> <span>FACEBOOK</span>
-        </div>
-        <p style="font-size: 0.7rem; letter-spacing: 2px; opacity: 0.6;">&copy; 2026 GAULE BREW COFFEE ROASTERS. ALL RIGHTS RESERVED.</p>
     </footer>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        function toggleMenu() {
-            const menu = document.getElementById('navMenu');
-            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-        }
+        // Init Animations
+        AOS.init({ duration: 1000, once: true });
 
-        // FETCH YOUTUBE FEED
+        // Youtube RSS Logic
         const CID = 'UC_x5XG1OV2P6uYZ5FSM9P_g'; 
-        const RSS_URL = `https://api.rss2json.com/v1/api.json?rss_url=https://www.youtube.com/feeds/videos.xml?channel_id=${CID}`;
+        const API = `https://api.rss2json.com/v1/api.json?rss_url=https://www.youtube.com/feeds/videos.xml?channel_id=${CID}`;
 
-        async function loadVideos() {
+        async function getVideos() {
             try {
-                const res = await fetch(RSS_URL);
+                const res = await fetch(API);
                 const data = await res.json();
                 const feed = document.getElementById('video-feed');
                 feed.innerHTML = '';
-
-                data.items.slice(0, 3).forEach(item => {
-                    const id = item.guid.split(':').pop();
+                data.items.slice(0, 3).forEach(v => {
+                    const id = v.guid.split(':').pop();
                     feed.innerHTML += `
-                        <div class="video-card">
+                        <div class="vid-box">
                             <iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>
-                            <div class="video-title">${item.title.toUpperCase()}</div>
+                            <p style="font-size:0.7rem; font-weight:bold; margin-top:10px; letter-spacing:1px;">${v.title.toUpperCase()}</p>
                         </div>
                     `;
                 });
-            } catch (e) {
-                document.getElementById('video-feed').innerText = "Vlog feed currently unavailable.";
-            }
+            } catch (e) { feed.innerText = "Feed unavailable."; }
         }
-        loadVideos();
+        getVideos();
+
+        // Nav Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.height = window.scrollY > 50 ? '80px' : '100px';
+            nav.style.background = window.scrollY > 50 ? 'rgba(252, 250, 247, 0.95)' : 'rgba(252, 250, 247, 0.8)';
+        });
     </script>
 </body>
 </html>
